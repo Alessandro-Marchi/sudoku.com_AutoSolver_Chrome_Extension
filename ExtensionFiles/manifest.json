@@ -1,0 +1,46 @@
+{
+	"name": "sudoku.com_full_solver",
+  	"version": "1.0",
+  	"manifest_version": 3,
+  	"description": "multiple way solution sniff + native resolver",
+  	"background": {
+		"service_worker": "worker.js"
+	  },
+  	"content_scripts": [
+    		{
+      			"matches": [
+				"https://sudoku.com/",				
+				"https://sudoku.com/easy/",
+				"https://sudoku.com/medium/",
+				"https://sudoku.com/hard/",
+				"https://sudoku.com/expert/",
+				"https://sudoku.com/evil/",
+				"https://sudoku.com/extreme/",
+				"https://sudoku.com/killer/*"
+			],
+      			"js": ["hooksWrapper_injector.js","extensionBridge.js"],
+      			"run_at": "document_start"
+    		},
+    		{
+      			"matches": [
+				"https://sudoku.com/",
+				"https://sudoku.com/easy/",
+				"https://sudoku.com/medium/",
+				"https://sudoku.com/hard/",
+				"https://sudoku.com/expert/",
+				"https://sudoku.com/evil/",
+				"https://sudoku.com/extreme/",
+				"https://sudoku.com/killer/*"
+			],
+      			"js": ["solverBuilder_injector.js","canvasReader_injector.js","GUI_builder.js"],
+      			"run_at": "document_end"
+    		}
+  	],
+  	"web_accessible_resources": [
+    		{
+      			"matches": ["https://sudoku.com/*"],
+			"resources": ["hooksWrapper.js","resolver.js","solverBuilder.js","pageBridge.js","canvasReader.js"]
+    		}
+  	],
+	"permissions": ["nativeMessaging"]
+}

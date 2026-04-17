@@ -1,0 +1,7 @@
+{
+	"name": "native_resolver",
+	"description": "Solves sudoku grids through Native App",
+	"path": "INSERT_SHELL_SCRIPT_ABSOLUTE_PATH",
+	"type": "stdio",
+	"allowed_origins": ["chrome-extension://INSERT_EXTENSION_ID/"]
+}
