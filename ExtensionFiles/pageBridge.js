@@ -18,7 +18,11 @@ window.addEventListener("message",(event)=>{
 
 
 if(window.sudokuSolver.hooks.isClassicMode()){
-	var canvas = document.querySelectorAll("canvas")[1];
+	//VECCHIA CATTURA NON PIÙ FUNZIONANTE
+	//Liste canvas diverse a seconda di caricamento con o senza devTools aperto
+	//var canvas = document.querySelectorAll("canvas")[1];
+
+	var canvas = document.querySelector("#game").childNodes[0];
 	var canvasContext2D = canvas.getContext("2d");
 	var canvasImg = canvasContext2D.getImageData(0,0,canvas.width,canvas.height);
 	var dataArray = canvasImg.data;
